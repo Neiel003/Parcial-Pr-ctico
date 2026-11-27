@@ -1,8 +1,3 @@
-<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-  <img src="Imagenes/Logo1.png" alt="Logo UTP" width="100" align="left">
-  <img src="Imagenes/Logo2.png" alt="Logo FISC" width="100" align="right">
-</div>
-
 <h3 align="center">UNIVERSIDAD TECNOLÓGICA DE PANAMÁ</h3>
 
 <p align="center">
@@ -13,7 +8,6 @@
   <strong>Profesora:</strong> Ing. Irina Fong<br><br>
   <strong>Integrante:</strong><br>
   Vasti Legaspi<br><br>
-  <strong>Fecha de entrega:</strong> 27 de noviembre del 2026 <br>
   <strong>Período académico:</strong> II semestre de 2026
 </p>
 
@@ -26,7 +20,7 @@
 4. [⚙️ Instalación y configuración](#s4)
 5. [🗄️ Base de datos](#s5)
 6. [🔄 Flujo de autenticación](#s6)
-7. [🖼️ Evidencias de ejecución](#s7)
+7. [🖼️ Pruebas de funcionamiento](#s7)
 8. [🔐 Documentación técnica de las clases](#s8)
    - [🧹 8.1. SanitizarEntrada.php](#s8-1)
    - [📝 8.2. RegistroUsuario.php](#s8-2)
@@ -235,7 +229,7 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 <a id="s7"></a>
 
-# 7. 🖼️ Evidencias de ejecución
+# 7. 🖼️ Pruebas de funcionamiento
 
 ## 7.1. Privilegios mínimos en MySQL
 
@@ -243,7 +237,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** muestra el comando `SHOW GRANTS FOR 'nombre_usuario'@'localhost';` y, para `app_login` y `app_registro`, el usuario con el que se conectó (nunca `root`) y sus permisos.
 
-![Privilegios](Imagenes/privilegios.png)
 
 ## 7.2. Registro de usuario con validaciones
 
@@ -251,7 +244,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** al enviar datos incorrectos aparece un mensaje específico (campos obligatorios, correo inválido, contraseñas distintas, usuario repetido o correo repetido). Con datos correctos, el usuario se guarda y se redirige al QR.
 
-![Registro](Imagenes/registro.png)
 
 ## 7.3. Código QR
 
@@ -259,7 +251,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** se muestra el QR para Google Authenticator, la clave en texto y un campo para confirmar el primer código.
 
-![QR](Imagenes/qr.png)
 
 ## 7.4. Verificación en dos pasos
 
@@ -267,7 +258,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** después de la contraseña se solicita el código de 6 dígitos. Con un código correcto se entra al panel; con uno incorrecto se muestra "Código incorrecto" y se descuentan los intentos restantes.
 
-![Verificación](Imagenes/verificar2fa.png)
 
 ## 7.5. Generación y validación de hash
 
@@ -275,7 +265,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** al generar el hash de una contraseña se obtiene una cadena que empieza con `$2y$13$`, con algoritmo bcrypt, costo 13 y 60 caracteres. Al validar, indica si la contraseña coincide con el hash.
 
-![Hash](Imagenes/hash.png)
 
 ## 7.6. Protección anti-CSRF
 
@@ -283,7 +272,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** el servidor responde "Solicitud rechazada: token CSRF inválido o vencido." y no se crea ningún dato.
 
-![CSRF](Imagenes/csrf.png)
 
 ## 7.7. Tablas de la base de datos
 
@@ -291,8 +279,6 @@ El registro de un usuario nuevo lleva directamente a `configurar2fa.php`, de mod
 
 **Resultado esperado:** `usuarios` con los datos completos, el hash bcrypt y el secreto 2FA; `intentos_login` con intentos fallidos (`0`) y exitosos (`1`).
 
-![Tabla usuarios](Imagenes/tabla_usuarios.png)
-![Tabla intentos](Imagenes/tabla_intentos.png)
 
 ---
 
@@ -539,5 +525,12 @@ Este proyecto me mostró que proteger un login va mucho más allá de comparar u
 
 También aprendí que cada capa de seguridad resuelve un problema distinto: los usuarios de MySQL con privilegios mínimos limitan el daño si algo falla, las sentencias preparadas evitan la inyección SQL, el hash bcrypt protege las contraseñas guardadas y el token CSRF impide que otra página envíe formularios en nombre del usuario. Organizar el código en clases con métodos de una sola responsabilidad hizo que cada parte fuera más fácil de probar y de entender. Me llevo una base práctica para construir sistemas web más seguros.
 
- 
- 
+---
+
+<p align="center">
+  <strong>Elaborado por:</strong> Vasti Legaspi<br>
+  <strong>Profesora:</strong> Ing. Irina Fong<br>
+  Asignatura: Desarrollo Web<br>
+  Universidad Tecnológica de Panamá<br>
+  II semestre de 2026
+</p>
