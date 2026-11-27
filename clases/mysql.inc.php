@@ -8,14 +8,21 @@ class mod_db
 	private $pagecut_query;
 	private $debug = false; // Cambiado a false para mantener la configuración original
 
-	public function __construct()
-	{
+	public function __construct($perfil = 'login')
+		{
 		
 		##### Setting SQL Vars #####
 		$sql_host = "localhost";
-		$sql_name = "company_info";
-		$sql_user = "root";	
-		$sql_pass = "demo";
+		$sql_name = "company_info_2026";
+		$perfiles = [
+			'login'    => ['user' => 'app_login',    'pass' => 'Login#2026'],
+			'registro' => ['user' => 'app_registro', 'pass' => 'Registro#2026'],
+		];
+		if (!isset($perfiles[$perfil])) {
+			$perfil = 'login';
+		}
+		$sql_user = $perfiles[$perfil]['user'];
+		$sql_pass = $perfiles[$perfil]['pass'];
 
 		$dsn = "mysql:host=$sql_host;dbname=$sql_name;charset=utf8";
 		try {

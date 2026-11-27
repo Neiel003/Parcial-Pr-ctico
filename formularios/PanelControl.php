@@ -111,7 +111,7 @@ $menu08=" id=\"current\"";
 				<?php } ?>
                 </code></p>	              
                  
-                 
+      <p><a href="activar2fa.php">🔐 Activar autenticación de dos factores (2FA)</a></p>          
       <?php include("../formularios/TableroMenu.php")?>
    	  <br /><br /><br />
 		</div> 	  

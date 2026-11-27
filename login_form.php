@@ -51,6 +51,8 @@
           <table width="89%" border="0" align="center">
             <tr>
               <td height="19" colspan="2"  align="center">Desarrollo de Software VII | UTP</td></tr>
+              <tr>
+  <td colspan="2" align="center"><a href="registro.php">Reg&iacute;strese aqu&iacute;</a></td></tr>
             <tr>
               <td width="25%">Usuario:</td>
               <td width="42%"><input  id="usuario" name="usuario" type="text" minlength="4" /></td>
@@ -62,6 +64,7 @@
               <label for="label"></label>
             </tr>
              <input type="hidden" name="tolog" id="tolog" value="true"/>
+            <?PHP echo TokenCSRF::campo(); ?>
 			      <tr>
                     <td colspan="2" align="center">                     
                         <div align="center"><input name="Submit" type="submit" class="clear" value="Buscar" />
